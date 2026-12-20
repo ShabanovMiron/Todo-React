@@ -1,4 +1,4 @@
-const TodoInfo = ({total, done}) => {
+const TodoInfo = ({total, done, onDeleteAllButtonClick}) => {
     const hasTasks = total > 0;
 
     return (
@@ -7,7 +7,11 @@ const TodoInfo = ({total, done}) => {
                 Done {done} of {total}
             </div>
             {hasTasks && (
-                <button className="todo__delete-all-button" type="button">
+                <button 
+                    className="todo__delete-all-button" 
+                    type="button"
+                    onClick={onDeleteAllButtonClick}
+                >
                     Delete all
                 </button>                
             )}
