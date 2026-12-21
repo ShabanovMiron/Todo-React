@@ -1,3 +1,4 @@
+import { useState } from "react";
 import AddTaskForm from "./AddTaskForm";
 import SearchTaskForm from "./SearchTaskForm";
 import TodoInfo from "./TodoInfo";
@@ -5,21 +6,37 @@ import TodoList from "./TodoList";
 
 const Todo = () => {
 
-    const tasks = [
+
+    const [tasks, setTasks] = useState([
         {id: 'task-1', title: 'Купить молоко', isDone: false},
         {id: 'task-2', title: 'Погладить кота', isDone: true },
-    ];
+    ]);
+    const [newTaskTitle, setNewTaskTitle] = useState('');
+
 
     const deleteAllTasks = () => {
-        console.log('delete all tasks');
+        const isConfirmed = confirm('Вы уверены что хотите удалить все задачи?')
+        
+        if (isConfirmed){
+            setTasks([])
+        }
     }
 
     const deleteTask = (taskId) => {
-        console.log(`Удаляем задачу с id: ${taskId}`);
+        setTasks(
+            tasks.filter((task) => task.id !== taskId)
+        )
     }
 
     const toggleTaskComplete = (taskId, isDone) => {
-        console.log(`Задача ${taskId} ${isDone ? 'выполнена' : 'не выполнена'}`);
+        setTasks(
+            tasks.map((task) => {
+                if (task.id === taskId)
+                    return {...task, isDone }
+
+                return task
+            })
+        )
     }
 
     const filterTasks = (query) => {
@@ -27,13 +44,23 @@ const Todo = () => {
     }
 
     const addTask = () => {
-        console.log('Задача добавлена');
+        if (newTaskTitle.trim().length > 0) {
+            const newTask = {
+                id: crypto?.randomUUID() ?? Date.now().toString(),
+                title: newTaskTitle,
+                isDone: false,
+            }
+            setTasks([...tasks, newTask]);
+            setNewTaskTitle('');
+        }
     }
 
     return (
         <div className="todo">
             <AddTaskForm 
                 addTask={addTask}
+                newTaskTitle={newTaskTitle}
+                setNewTaskTitle={setNewTaskTitle}
             />
             <SearchTaskForm
                 onSearchInput={filterTasks}
