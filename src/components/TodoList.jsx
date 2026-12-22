@@ -1,6 +1,8 @@
+import { memo } from "react";
 import TodoItem from "./TodoItem";
 
 const TodoList = ({ tasks = [], filteredTasks, firsIncompleteTaskRef, firstIncompleteTaskId, onDeleteTaskButtonClick, onTaskCompleteChange }) => {
+
     const hasTasks = tasks.length > 0; 
     const isEmptyFilteredTasks = filteredTasks?.length === 0
 
@@ -32,4 +34,4 @@ const TodoList = ({ tasks = [], filteredTasks, firsIncompleteTaskRef, firstIncom
     )
 }
 
-export default TodoList;
+export default memo(TodoList);

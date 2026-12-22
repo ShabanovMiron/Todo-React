@@ -1,4 +1,7 @@
+import { memo } from "react"
+
 const TodoItem = ({className = '', id, title, isDone, ref, onDeleteButtonClick, onTaskCompleteChange}) => {
+  
   return (
     <li className={`todo-item ${className}`} ref={ref}>
       <input
@@ -42,4 +45,4 @@ const TodoItem = ({className = '', id, title, isDone, ref, onDeleteButtonClick, 
   )
 }
 
-export default TodoItem
+export default memo(TodoItem)
