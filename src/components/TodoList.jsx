@@ -1,7 +1,12 @@
-import { memo } from "react";
+import { memo, useContext } from "react";
 import TodoItem from "./TodoItem";
+import { TasksContext } from "../context/TasksContext";
 
-const TodoList = ({ tasks = [], filteredTasks, firsIncompleteTaskRef, firstIncompleteTaskId, onDeleteTaskButtonClick, onTaskCompleteChange }) => {
+const TodoList = () => {
+    const {
+        tasks,
+        filteredTasks,
+    } = useContext(TasksContext)
 
     const hasTasks = tasks.length > 0; 
     const isEmptyFilteredTasks = filteredTasks?.length === 0
@@ -24,9 +29,6 @@ const TodoList = ({ tasks = [], filteredTasks, firsIncompleteTaskRef, firstIncom
                 <TodoItem 
                     className="todo__item"
                     key={task.id}
-                    ref={task.id === firstIncompleteTaskId ? firsIncompleteTaskRef : null}
-                    onDeleteButtonClick={onDeleteTaskButtonClick}
-                    onTaskCompleteChange={onTaskCompleteChange}
                     {...task}
                 />
             ))}
