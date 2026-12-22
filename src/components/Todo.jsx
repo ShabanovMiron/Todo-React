@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import AddTaskForm from "./AddTaskForm";
 import SearchTaskForm from "./SearchTaskForm";
 import TodoInfo from "./TodoInfo";
 import TodoList from "./TodoList";
+import Button from "./Button";
 
 const Todo = () => {
 
@@ -22,6 +23,9 @@ const Todo = () => {
     const [newTaskTitle, setNewTaskTitle] = useState('');
     const [searchQuery, setSearchQuery] = useState('')
 
+    const newTaskInputRef = useRef(null)
+    const firsIncompleteTaskRef = useRef(null)
+    const firstIncompleteTaskId = tasks.find(({isDone}) => !isDone)?.id
 
     const deleteAllTasks = () => {
         const isConfirmed = confirm('Вы уверены что хотите удалить все задачи?')
@@ -58,12 +62,18 @@ const Todo = () => {
             setTasks([...tasks, newTask]);
             setNewTaskTitle('');
             setSearchQuery('')
+            newTaskInputRef.current.focus()
         }
     }
     
     useEffect(() => {
         localStorage.setItem('tasks', JSON.stringify(tasks))
     }, [tasks])
+
+    useEffect(() => {
+        newTaskInputRef.current.focus()
+    }, [])
+
 
     const clearSearchQuery = searchQuery.trim().toLowerCase()
     const filteredTasks = clearSearchQuery.length > 0
@@ -76,6 +86,7 @@ const Todo = () => {
                 addTask={addTask}
                 newTaskTitle={newTaskTitle}
                 setNewTaskTitle={setNewTaskTitle}
+                newTaskInputRef={newTaskInputRef}
             />
             <SearchTaskForm
                 searchQuery={searchQuery}
@@ -86,9 +97,16 @@ const Todo = () => {
                 done={tasks.filter(({isDone}) => isDone).length}
                 onDeleteAllButtonClick={deleteAllTasks}
             />
+            <Button 
+                onClick={() => firsIncompleteTaskRef.current?.scrollIntoView({behavior: 'smooth'})}
+            > 
+                Показать первую невыполненную задачу 
+            </Button>
             <TodoList 
                 tasks={tasks} 
                 filteredTasks={filteredTasks}
+                firsIncompleteTaskRef={firsIncompleteTaskRef}
+                firstIncompleteTaskId={firstIncompleteTaskId}
                 onDeleteTaskButtonClick={deleteTask}
                 onTaskCompleteChange={toggleTaskComplete}
             />
