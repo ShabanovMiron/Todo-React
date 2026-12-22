@@ -1,24 +1,30 @@
 import TodoItem from "./TodoItem";
 
-const TodoList = ({ tasks = [], onDeleteTaskButtonClick, onTaskCompleteChange }) => {
-    const hasTasks = true; 
+const TodoList = ({ tasks = [], onDeleteTaskButtonClick, onTaskCompleteChange, filteredTasks }) => {
+    const hasTasks = tasks.length > 0; 
+    const isEmptyFilteredTasks = filteredTasks?.length === 0
 
     if (!hasTasks) {
         return (
-            <div className="todo__empty-message">No tasks available</div>
+            <div className="todo__empty-message">Задач пока нет</div>
         );
     }
+
+    if (hasTasks && isEmptyFilteredTasks) {
+        return (
+        <div className="todo__empty-message">Задачи не найдены</div>
+        );
+    }
+
     return (
         <ul className="todo__list">
-            {tasks.map(({id, title, isDone}) => (
+            {(filteredTasks ?? tasks).map((task) => (
                 <TodoItem 
                     className="todo__item"
-                    key={id}
+                    key={task.id}
                     onDeleteButtonClick={onDeleteTaskButtonClick}
                     onTaskCompleteChange={onTaskCompleteChange}
-                    id={id}
-                    title={title}
-                    isDone={isDone}
+                    {...task}
                 />
             ))}
         </ul>

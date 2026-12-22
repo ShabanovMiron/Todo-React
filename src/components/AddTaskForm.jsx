@@ -1,7 +1,7 @@
 import Field from "./Field";
 import Button from "./Button";
 
-const AddTaskForm = ({addTask, newTaskTitle, setNewTaskTitle}) => {
+const AddTaskForm = ({ addTask, newTaskTitle, setNewTaskTitle, }) => {
 
     const onSubmit = (event) => {
         event.preventDefault();
@@ -15,7 +15,7 @@ const AddTaskForm = ({addTask, newTaskTitle, setNewTaskTitle}) => {
             label="New task title"
             id="new-task"
             value={newTaskTitle}
-            onInput={(event) => setNewTaskTitle((event.target.value))}
+            onInput={(event) => setNewTaskTitle(event.target.value)}
             />
             <Button type="submit">Add</Button>
         </form>
