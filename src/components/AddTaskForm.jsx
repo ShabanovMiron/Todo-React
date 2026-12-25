@@ -1,6 +1,6 @@
 import Field from "./Field";
 import Button from "./Button";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { TasksContext } from "../context/TasksContext";
 
 const AddTaskForm = () => {
@@ -11,22 +11,45 @@ const AddTaskForm = () => {
         newTaskInputRef
     } = useContext(TasksContext)
 
+    const [error, setError] = useState('')
+
     const onSubmit = (event) => {
         event.preventDefault();
-        addTask();
+
+        if (!isNewTaskTitleEmpty){
+            addTask(clearNewTaskTitle);
+        }
     }
+
+    const onInput = (event) => {
+        const { value } = event.target
+        const clearValue = value.trim()
+        const hasOnlySpaces = value.length > 0 && clearValue.length === 0
+
+        setNewTaskTitle(value)
+        setError(hasOnlySpaces ? 'Задача не может быть пустой' : '')
+    }
+
+    const clearNewTaskTitle = newTaskTitle.trim()
+    const isNewTaskTitleEmpty = clearNewTaskTitle.length === 0
 
     return (
         <form className="todo__form" onSubmit={onSubmit}>
             <Field 
-            className="todo__field"
-            label="New task title"
-            id="new-task"
-            value={newTaskTitle}
-            onInput={(event) => setNewTaskTitle(event.target.value)}
-            ref={newTaskInputRef}
+                className="todo__field"
+                label="New task title"
+                id="new-task"
+                value={newTaskTitle}
+                error={error}
+                onInput={onInput}
+                ref={newTaskInputRef}
             />
-            <Button type="submit">Add</Button>
+            <Button 
+                type="submit"
+                isDisabled={isNewTaskTitleEmpty}
+            >
+                Add
+            </Button>
         </form>
     );
 }
